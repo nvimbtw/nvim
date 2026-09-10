@@ -6,10 +6,13 @@ local builtin = require("telescope.builtin")
 telescope.setup({
 	defaults = {
 		border = true,
+		-- Telescope orders its chars differently from nvim_open_win, so the
+		-- set is taken from marble_border in telescope's own order rather
+		-- than written out again here.
 		borderchars = {
-			prompt = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-			results = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
-			preview = { "─", "│", "─", "│", "┌", "┐", "┘", "└" },
+			prompt = require("marble_border").telescope,
+			results = require("marble_border").telescope,
+			preview = require("marble_border").telescope,
 		},
 	},
 	pickers = {
@@ -56,15 +59,31 @@ vim.keymap.set("n", "<leader>sn", function()
 	builtin.find_files({ cwd = vim.fn.stdpath("config") })
 end, { desc = "[S]earch [N]eovim files" })
 
-vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#c4b28a", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopePromptBorder", { fg = "#c4b28a", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopeResultsBorder", { fg = "#c4b28a", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopePreviewBorder", { fg = "#c4b28a", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopePromptNormal", { fg = "#8ea4a2", bg = "NONE", italic = true })
-vim.api.nvim_set_hl(0, "TelescopePromptPrefix", { fg = "#8ea4a2", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopeMatching", { fg = "#8ea4a2", bg = "NONE" })
-vim.api.nvim_set_hl(0, "TelescopePreviewLine", { fg = "#8ea4a2", bg = "NONE" })
+-- Marble: borders in sand, everything the eye tracks in aqua. Re-applied on
+-- ColorScheme so a system mode switch carries the picker with it.
+local function marble_highlights()
+	local c = require("marble").roles()
+	if not c then return end
+	local hl = function(g, spec) vim.api.nvim_set_hl(0, g, spec) end
 
-vim.api.nvim_set_hl(0, "TelescopePromptTitle", { fg = "#8ea4a2", bg = "NONE", bold = true })
-vim.api.nvim_set_hl(0, "TelescopeResultsTitle", { fg = "#8ea4a2", bg = "NONE", bold = true })
-vim.api.nvim_set_hl(0, "TelescopePreviewTitle", { fg = "#8ea4a2", bg = "NONE", bold = true })
+	for _, border in ipairs({ "", "Prompt", "Results", "Preview" }) do
+		hl("Telescope" .. border .. "Border", { fg = c.sand, bg = "NONE" })
+	end
+
+	hl("TelescopePromptNormal", { fg = c.aqua, bg = "NONE", italic = true })
+	hl("TelescopePromptPrefix", { fg = c.aqua, bg = "NONE" })
+	hl("TelescopeMatching", { fg = c.aqua, bg = "NONE" })
+	hl("TelescopePreviewLine", { fg = c.aqua, bg = "NONE" })
+
+	for _, title in ipairs({ "Prompt", "Results", "Preview" }) do
+		hl("Telescope" .. title .. "Title", { fg = c.aqua, bg = "NONE", bold = true })
+	end
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("MarbleTelescope", { clear = true }),
+	pattern = "*",
+	callback = marble_highlights,
+})
+
+marble_highlights()

@@ -7,7 +7,10 @@ return {
 				"github:Crashdummyy/mason-registry",
 			},
 			ui = {
-				border = "single",
+				-- One border for every float in the editor. Mason asks for its
+				-- own, so it has to be named here; everything that does not ask
+				-- picks this up from `winborder` in lua/settings.lua.
+				border = require("marble_border").win,
 				width = 0.6,
 				height = 0.8,
 			},

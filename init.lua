@@ -10,6 +10,7 @@ vim.g.netrw_liststyle = 0 -- Extra: Prevent any style-based triggers
 require("lazy_setup")
 require("settings")
 require("highlights")
+require("configs.chrome")
 require("dupes")
 
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin" .. ":" .. vim.env.PATH
@@ -42,7 +43,7 @@ vim.diagnostic.config({
 	float = {
 		focused = false, -- Don't steal focus when opening
 		style = "minimal", -- Clean look (or "other" for shadow)
-		border = "rounded", -- Pretty rounded borders
+		border = require("marble_border").win,
 		source = "if_many", -- Show LSP source only if multiple
 		header = "",  -- No header
 		prefix = "",  -- No prefix

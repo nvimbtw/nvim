@@ -12,4 +12,9 @@ require("lazy").setup("plugins", {
 	git = {
 		url_format = "https://github.com/%s.git", -- Forces HTTPS for all GitHub clones
 	},
+	ui = {
+		-- lazy defaults this to "none" rather than deferring to `winborder`,
+		-- so it is the one float in the editor that has to be told twice.
+		border = require("marble_border").win,
+	},
 })

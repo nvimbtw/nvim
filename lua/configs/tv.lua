@@ -9,7 +9,10 @@ require("tv").setup({
 	window = {
 		width = 0.90,
 		height = 0.90,
-		border = "none",
+		-- tv draws its own panes inside this window; the window itself still
+		-- wants the editor's border so it reads as a sheet over the buffer
+		-- rather than a hole cut in it.
+		border = require("marble_border").win,
 		title = "   Television ",
 		title_pos = "center",
 	},

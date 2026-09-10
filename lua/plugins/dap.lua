@@ -28,7 +28,7 @@ return {
 				floating = {
 					max_height = nil, -- Will fit to content
 					max_width = nil,
-					border = "single", -- Nice rounded borders
+					border = require("marble_border").win,
 					mappings = { close = { "q", "<Esc>" } }, -- Easy close
 				},
 				controls = { enabled = true }, -- Toolbar with play/pause/step buttons

@@ -78,7 +78,7 @@ return {
 							scope = "line",
 							source = "if_many",
 							header = " Diagnostics:",
-							border = "rounded",
+							border = require("marble_border").win,
 							winhighlight = "Normal:DiagnosticNormal,FloatBorder:DiagnosticBorder",
 							prefix = function(diagnostic, i, total)
 								local icon = " "
