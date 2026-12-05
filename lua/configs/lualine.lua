@@ -21,9 +21,7 @@ local function clients_lsp()
 	return "󰒋 " .. table.concat(c, " ")
 end
 
--- Neovim's native tabline is top-only and can't be relocated. Hide it and render
--- tab pages in the bottom (global) statusline instead — see lualine_z below.
-vim.o.showtabline = 0
+vim.o.showtabline = 2
 
 --- Every editor mode keeps the same quiet body; only the mode badge (a) takes
 --- the accent.
@@ -93,17 +91,7 @@ local function configure()
 			lualine_c = { "diagnostics" },
 			lualine_x = { "diff" },
 			lualine_y = { clients_lsp },
-			lualine_z = {
-				"filetype",
-				{
-					"tabs",
-					mode = 2, -- name + index; set to 1 for numbers only
-					cond = function()
-						return #vim.api.nvim_list_tabpages() > 1
-					end,
-					tabs_color = tabs_color,
-				},
-			},
+			lualine_z = { "filetype" },
 		},
 		inactive_sections = {
 			lualine_a = {},
@@ -113,7 +101,13 @@ local function configure()
 			lualine_y = {},
 			lualine_z = {},
 		},
-		tabline = {},
+		tabline = {
+			lualine_a = {
+				{ "tabs", mode = 2, max_length = vim.o.columns,
+					fmt = require("workspace").label, tabs_color = tabs_color,
+					show_modified_status = false, padding = { left = 1, right = 2 } },
+			},
+		},
 		extensions = {},
 	})
 end

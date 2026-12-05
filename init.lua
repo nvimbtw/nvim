@@ -11,6 +11,7 @@ require("lazy_setup")
 require("settings")
 require("highlights")
 require("configs.chrome")
+require("workspace").setup()
 require("dupes")
 
 vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin" .. ":" .. vim.env.PATH
@@ -63,16 +64,6 @@ vim.api.nvim_create_autocmd("FileType", {
 	callback = function()
 		vim.lsp.enable("omnisharp")
 	end,
-})
-
-vim.api.nvim_create_autocmd("UIEnter", {
-	callback = function()
-		if vim.fn.argc() == 0 and vim.fn.line("$") == 1 and vim.fn.getline(1) == "" then
-			vim.api.nvim_buf_delete(0, { force = true })
-			require("snacks").dashboard()
-		end
-	end,
-	once = true,
 })
 
 vim.opt.shell = "nu"
