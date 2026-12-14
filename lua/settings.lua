@@ -87,7 +87,7 @@ vim.opt.scrolloff = 10
 
 -- Keymaps
 vim.keymap.set("n", "<leader>w", "<cmd>w<cr>", { desc = "Save buffer" })
-vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Quit" })
+vim.keymap.set("n", "<leader>q", "<cmd>qa<cr>", { desc = "Quit all tabs and buffers" })
 vim.keymap.set("n", "<leader>x", "<cmd>x<cr>", { desc = "Save & Quit" })
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 vim.keymap.set("n", "<leader><tab>", "<C-^>", { desc = "Switch to last buffer" })
@@ -99,14 +99,14 @@ vim.keymap.set("n", "<leader>gh", "<C-w>h") -- go to left split
 vim.keymap.set("n", "<leader>gj", "<C-w>j") -- go to bottom split
 vim.keymap.set("n", "<leader>gk", "<C-w>k") -- go to top split
 vim.keymap.set("n", "<leader>gl", "<C-w>l") -- go to right split
-vim.keymap.set("n", "<leader>sm", "<cmd>SupermavenToggle<cr>", { desc = "Toggle Supermaven" })
-
 -- vim.keymap.set("n", "<leader>t", function()
 -- 	vim.cmd("botright vsplit")
 -- 	vim.cmd("terminal")
 -- 	vim.cmd("startinsert")
 -- end, { desc = "Open terminal in horizontal bottom split" })
-vim.keymap.set("t", "<ESC><ESC>", "<C-\\><C-n>", { desc = "Escape terminal mode to normal mode" })
+-- Escape belongs to the terminal application (Codex uses it to cancel).
+-- A dedicated left-hand chord avoids delaying or consuming that input.
+vim.keymap.set("t", "<C-f>", "<C-\\><C-n>", { desc = "Terminal: return to Normal mode" })
 
 vim.keymap.set("n", "<leader>tg", function()
 	vim.cmd("botright vsplit")

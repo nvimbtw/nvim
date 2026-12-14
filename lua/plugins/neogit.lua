@@ -16,6 +16,7 @@ return {
 		"folke/snacks.nvim",       -- optional
 	},
 	cmd = "Neogit",
+	config = function() require("configs.neogit").setup() end,
 	keys = {
 		{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" },
 		{
@@ -24,7 +25,6 @@ return {
 			-- "current branch" action with --graph so it lands on the graph.
 			"<leader>gL",
 			function()
-				require("neogit").setup({}) -- idempotent; ensures highlights/autocmds
 				require("neogit").action("log", "log_current", { "--graph", "--decorate", "--color" })()
 			end,
 			desc = "Neogit log graph (current branch)",

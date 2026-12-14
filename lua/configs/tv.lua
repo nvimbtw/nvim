@@ -1,4 +1,14 @@
-require("tv").setup({
+local tv = require("tv")
+-- Both :Tv and its keymaps should choose files in the file workspace.
+for _, method in ipairs({ "tv_channel", "tv_channels" }) do
+	local launch = tv[method]
+	tv[method] = function(...)
+		require("workspace").go("files")
+		return launch(...)
+	end
+end
+
+tv.setup({
 	tv_binary = "tv",
 	global_keybindings = {
 		channels = "<leader>tv",

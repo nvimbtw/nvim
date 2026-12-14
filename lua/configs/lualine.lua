@@ -77,6 +77,18 @@ local function configure()
 			component_separators = "",
 			section_separators = "",
 			globalstatus = true,
+			-- These sections do not display cursor position. Refresh on changes
+			-- to their data, rather than polling the active terminal while idle.
+			refresh = {
+				statusline = 0,
+				tabline = 0,
+				winbar = 0,
+				events = {
+					"WinEnter", "BufEnter", "BufWritePost", "BufModifiedSet",
+					"SessionLoadPost", "FileChangedShellPost", "VimResized",
+					"FileType", "ModeChanged", "DiagnosticChanged", "LspAttach", "LspDetach",
+				},
+			},
 		},
 		sections = {
 			lualine_a = {
@@ -116,6 +128,12 @@ vim.api.nvim_create_autocmd("ColorScheme", {
 	group = vim.api.nvim_create_augroup("MarbleLualine", { clear = true }),
 	pattern = "*",
 	callback = configure,
+})
+
+vim.api.nvim_create_autocmd("User", {
+	group = vim.api.nvim_create_augroup("MarbleLualineGit", { clear = true }),
+	pattern = "GitSignsUpdate",
+	callback = function() require("lualine").refresh({ place = { "statusline" } }) end,
 })
 
 configure()

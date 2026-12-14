@@ -27,6 +27,26 @@ vim.lsp.config("emmet_language_server", {
 })
 vim.lsp.enable("emmet_language_server")
 
+vim.lsp.config("ols", {
+	cmd = { "/home/x_x/Programming/probe/odin/ols/ols" },
+	capabilities = capabilities,
+	init_options = {
+		checker_args = "-strict-style -vet",
+		enable_hover = true,
+		enable_document_symbols = true,
+		enable_snippets = true,
+		enable_procedure_snippet = true,
+		enable_references = true,
+		enable_document_highlights = true,
+		enable_completion_matching = true,
+		enable_auto_import = true,
+		enable_semantic_tokens = false,
+		enable_inlay_hints_params = true,
+		enable_inlay_hints_default_params = false,
+	},
+})
+vim.lsp.enable("ols")
+
 vim.lsp.config("clangd", {
 	capabilities = capabilities,
 	cmd = {
@@ -138,12 +158,17 @@ vim.lsp.config("rust_analyzer", {
 	settings = {
 		["rust-analyzer"] = {
 			rustfmt = {
-				extraArgs = { "--config", "max_width=50" },
 				enableRangeFormatting = true,
 			},
+			cargo = {
+				allTargets = true,
+				extraEnv = { SQLX_OFFLINE = "true" },
+			},
 			check = {
-				command = "check",
-				allTargets = false,
+				command = "clippy",
+				allTargets = true,
+				workspace = true,
+				extraArgs = { "--locked" },
 			},
 		},
 	},

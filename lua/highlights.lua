@@ -45,6 +45,7 @@ vim.opt.guicursor = {
 	"v-V:block-CursorVisual",
 	"c:block-CursorCommand",
 	"o:hor50",
+	"t:block-blinkon0-TermCursor",
 }
 
 --- The line-number accent per editor mode — the same accents the lualine
@@ -209,6 +210,10 @@ local function apply()
 	-- ground carries the statusline like it carries everything else.
 	hl("StatusLine", { fg = c.fg, bg = "NONE" })
 	hl("StatusLineNC", { fg = c.muted, bg = "NONE" })
+	-- Lualine's transparent tab labels still inherit this row's background.
+	hl("TabLine", { fg = c.muted, bg = "NONE" })
+	hl("TabLineSel", { fg = c.sand, bg = "NONE", bold = true })
+	hl("TabLineFill", { bg = "NONE" })
 	hl("Pmenu", float)
 	hl("PmenuSel", { bg = c.surface_sunk, bold = true })
 	hl("PmenuSbar", { bg = c.surface_float })
@@ -370,6 +375,18 @@ local function apply()
 	hl("SnacksPickerMatch", { fg = c.accent, bold = true })
 	hl("SnacksPickerCursorLine", { bg = c.surface_sunk })
 	hl("SnacksPickerTree", { fg = c.edge_dim, bg = "NONE" })
+
+	-- Git status colours follow Marble in both modes, including on filenames.
+	hl("SnacksPickerGitStatus", { fg = c.primary, bg = "NONE" })
+	hl("SnacksPickerGitStatusAdded", { fg = c.green, bg = "NONE" })
+	hl("SnacksPickerGitStatusModified", { fg = c.amber, bg = "NONE" })
+	hl("SnacksPickerGitStatusDeleted", { fg = c.red, bg = "NONE" })
+	hl("SnacksPickerGitStatusRenamed", { fg = c.violet, bg = "NONE" })
+	hl("SnacksPickerGitStatusCopied", { fg = c.aqua, bg = "NONE" })
+	hl("SnacksPickerGitStatusUntracked", { fg = c.teal, bg = "NONE" })
+	hl("SnacksPickerGitStatusIgnored", { fg = c.muted, bg = "NONE" })
+	hl("SnacksPickerGitStatusUnmerged", { fg = c.red, bg = "NONE", bold = true })
+	hl("SnacksPickerGitStatusStaged", { fg = c.green, bg = "NONE", bold = true })
 
 	-- The cursor-line number tracks the editor mode; re-seed it for whatever
 	-- mode we happen to be in when the palette changed under us.

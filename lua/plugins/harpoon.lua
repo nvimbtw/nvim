@@ -3,11 +3,18 @@ return {
 	dependencies = { "nvim-lua/plenary.nvim" },
 	config = function()
 		require("harpoon").setup()
+		local ui = require("harpoon.ui")
+		-- Covers direct jumps, cycling, and selection from the Harpoon menu.
+		local nav_file = ui.nav_file
+		ui.nav_file = function(index)
+			return require("workspace").in_files(function() return nav_file(index) end)
+		end
 	end,
 	keys = {
 		{
 			"<leader>hm",
 			function()
+				require("workspace").go("files")
 				require("harpoon.mark").add_file()
 			end,
 			desc = "Harpoon: mark file",
@@ -15,6 +22,7 @@ return {
 		{
 			"<leader>ha",
 			function()
+				require("workspace").go("files")
 				require("harpoon.ui").toggle_quick_menu()
 			end,
 			desc = "Harpoon: toggle quick menu",
@@ -22,6 +30,7 @@ return {
 		{
 			"<leader>hn",
 			function()
+				require("workspace").go("files")
 				require("harpoon.ui").nav_next()
 			end,
 			desc = "Harpoon: go to next mark",
@@ -29,6 +38,7 @@ return {
 		{
 			"<leader>hp",
 			function()
+				require("workspace").go("files")
 				require("harpoon.ui").nav_prev()
 			end,
 			desc = "Harpoon: go to previous mark",
@@ -65,15 +75,8 @@ return {
 		{
 			"<leader>hr",
 			function()
-				local mark = require("harpoon.mark")
-				local config = require("harpoon").get_mark_config()
-				local ui = require("harpoon.cmd-ui")
-
-				local idx = mark.get_current_index()
-				if idx then
-					table.remove(config.marks, idx)
-					ui.toggle_quick_menu()
-				end
+				require("workspace").go("files")
+				require("harpoon.mark").rm_file()
 			end,
 			desc = "Harpoon: remove current file mark",
 		},

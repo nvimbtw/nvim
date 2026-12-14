@@ -3,6 +3,8 @@ return {
 	event = "VeryLazy",
 	opts = {
 		backend = "terminal",
+		-- Full access for Codex launched by Neovim, as requested.
+		cmd = { "codex", "--dangerously-bypass-approvals-and-sandbox" },
 		cwd = "root",
 		focus_after_send = false,
 		terminal = {
@@ -13,8 +15,12 @@ return {
 			window_navigation = false,
 		},
 	},
+	config = function(_, opts)
+		opts.cmd = require("codex_lsp").command(opts.cmd)
+		require("codex").setup(opts)
+	end,
 	keys = {
-		{ "<leader>ao", "<cmd>CodexFocus<cr>", desc = "Codex: open or focus" },
+		{ "<leader>ao", function() require("codex").open() end, desc = "Codex: open" },
 		{ "<leader>ap", "<cmd>CodexPrompt<cr>", desc = "Codex: prompt" },
 		{ "<leader>ai", "<cmd>CodexAdd<cr>", desc = "Codex: include current file" },
 		{

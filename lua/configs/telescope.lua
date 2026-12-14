@@ -1,5 +1,15 @@
 local telescope = require("telescope")
 local builtin = require("telescope.builtin")
+-- Preserve Telescope's API; route this config's pickers into the file tab.
+builtin = setmetatable({}, {
+	__index = function(_, name)
+		local picker = require("telescope.builtin")[name]
+		return function(...)
+			require("workspace").go("files")
+			return picker(...)
+		end
+	end,
+})
 -- builtin.find_files({ hidden = true })
 
 -- Setup telescope

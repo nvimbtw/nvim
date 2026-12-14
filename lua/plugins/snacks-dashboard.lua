@@ -26,16 +26,16 @@
 
 local MEASURE = 58
 local INDENT = "   " -- the entries hang off the left margin
-local GAP = "    " -- between a key and its label
+local GAP = "    "   -- between a key and its label
 
 --- key, label, action. Lowercase labels, to match the statusline's mode.
 local ENTRIES = {
 	{ "f", "search files", ":Tv files" },
-	{ "g", "search text", ":Tv text" },
-	{ "l", "lazy", ":Lazy" },
-	{ "m", "mason", ":Mason" },
-	{ "v", "lazygit", ":LazyGit" },
-	{ "q", "quit", ":qa" },
+	{ "g", "search text",  ":Tv text" },
+	{ "l", "lazy",         ":Lazy" },
+	{ "m", "mason",        ":Mason" },
+	{ "v", "lazygit",      ":LazyGit" },
+	{ "q", "quit",         ":qa" },
 }
 
 local function width(s) return vim.api.nvim_strwidth(s) end
@@ -71,9 +71,9 @@ local function masthead()
 	local project = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
 	if project == "" then project = vim.fn.fnamemodify(vim.fn.getcwd(), ":~") end
 	return line({
-		{ mark, hl = "SnacksDashboardHeader" },
+		{ mark,                 hl = "SnacksDashboardHeader" },
 		{ spacer(mark, project) },
-		{ project, hl = "SnacksDashboardLabel" },
+		{ project,              hl = "SnacksDashboardLabel" },
 	})
 end
 
@@ -89,9 +89,9 @@ local function colophon()
 	if vim.v.shell_error == 0 and head[1] and head[1] ~= "" then branch = head[1] end
 
 	return line({
-		{ left, hl = "SnacksDashboardFooter" },
+		{ left,                hl = "SnacksDashboardFooter" },
 		{ spacer(left, branch) },
-		{ branch, hl = "SnacksDashboardFooter" },
+		{ branch,              hl = "SnacksDashboardFooter" },
 	})
 end
 
@@ -107,7 +107,7 @@ local function entry(e)
 		align = "left",
 		text = {
 			{ INDENT },
-			{ key, hl = "SnacksDashboardKey" },
+			{ key,                                        hl = "SnacksDashboardKey" },
 			{ GAP },
 			{ label .. (" "):rep(LABEL_W - width(label)), hl = "SnacksDashboardDesc" },
 		},
@@ -157,6 +157,19 @@ return {
 			enabled = true,
 			sources = {
 				explorer = {
+					git_status = true,
+					git_status_open = true,
+					git_untracked = true,
+					watch = true,
+					diagnostics = true,
+					diagnostics_open = true,
+					formatters = {
+						file = { git_status_hl = true },
+						-- Git badges use the right edge; keep diagnostics beside the name.
+						severity = { pos = "left", icons = true, level = false },
+					},
+					-- Status letters retain the change type; Marble colours mark staging.
+					icons = { git = { enabled = false } },
 					-- match herdr's sidebar_width = 26 (snacks default is 40)
 					--
 					-- The whole box is restated rather than patched, because
@@ -189,7 +202,7 @@ return {
 								height = 1,
 								border = require("marble_border").sides({ bottom = true }),
 							},
-							{ win = "list", border = "none" },
+							{ win = "list",    border = "none" },
 							{ win = "preview", title = "{preview}", height = 0.4, border = "top" },
 						},
 					},
@@ -213,9 +226,10 @@ return {
 		{
 			"<leader>e",
 			function()
-				Snacks.explorer()
+				require("workspace").go("files")
+				Snacks.explorer.open()
 			end,
-			desc = "File Explorer",
+			desc = "Browse project files",
 		},
 	},
 }
